@@ -52,15 +52,6 @@ function NovaLib:CreateWindow(Settings)
 	mainFrameHolderUIScale.Scale = 1
 	mainFrameHolderUIScale.Parent = mainFrameHolder
 
-	UserInputService.InputBegan:Connect(function(input)
-		if input.UserInputType == Enum.UserInputType.Keyboard then
-			if input.KeyCode == minimizeKey then
-				minimized = not minimized
-				mainFrameHolder.Visible = not minimized
-			end
-		end
-	end)
-
 	local mainFrameHolderUICorner = Instance.new("UICorner")
 	mainFrameHolderUICorner.CornerRadius = UDim.new(0,32)
 	mainFrameHolderUICorner.Parent = mainFrameHolder
@@ -77,6 +68,122 @@ function NovaLib:CreateWindow(Settings)
 	local mainFrameUICorner = Instance.new("UICorner")
 	mainFrameUICorner.CornerRadius = UDim.new(0,32)
 	mainFrameUICorner.Parent = mainFrame
+
+
+	local minimizedIcon = nil
+
+	local function createMinimizedIcon()
+		if minimizedIcon then return end
+
+		minimizedIcon = Instance.new("ImageButton")
+		minimizedIcon.Name = "NovaMinimizedIcon"
+		minimizedIcon.BackgroundColor3 = Color3.fromRGB(30, 30, 45)
+		minimizedIcon.BackgroundTransparency = 0.35
+		minimizedIcon.BorderSizePixel = 0
+		minimizedIcon.Size = UDim2.fromOffset(64, 64)
+		minimizedIcon.Position = UDim2.new(0.08, 0, 0.85, -80)   -- bottom-left-ish — change as you like
+		minimizedIcon.AnchorPoint = Vector2.new(0, 1)
+		minimizedIcon.Image = "rbxassetid://135671141026630"     -- your requested icon
+		minimizedIcon.ImageTransparency = 0.05
+		minimizedIcon.AutoButtonColor = false
+		minimizedIcon.ZIndex = 9999
+		minimizedIcon.Parent = ScreenGui
+
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 16)
+		corner.Parent = minimizedIcon
+
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = Color3.fromRGB(140, 90, 220)
+		stroke.Thickness = 1.8
+		stroke.Transparency = 0.35
+		stroke.Parent = minimizedIcon
+
+		-- Optional: simple drag support for the icon
+		local dragInput, dragStart, startPosIcon
+		minimizedIcon.InputBegan:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+				dragStart = input.Position
+				startPosIcon = minimizedIcon.Position
+				dragInput = input
+			end
+		end)
+
+		minimizedIcon.InputChanged:Connect(function(input)
+			if input == dragInput and (input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch) then
+				local delta = input.Position - dragStart
+				minimizedIcon.Position = UDim2.new(
+					startPosIcon.X.Scale,
+					startPosIcon.X.Offset + delta.X,
+					startPosIcon.Y.Scale,
+					startPosIcon.Y.Offset + delta.Y
+				)
+			end
+		end)
+
+		UserInputService.InputEnded:Connect(function(input)
+			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+				dragInput = nil
+			end
+		end)
+
+		-- Click to restore GUI
+		minimizedIcon.MouseButton1Click:Connect(function()
+			mainFrameHolder.Visible = true
+			if minimizedIcon then
+				minimizedIcon.Visible = false
+			end
+			minimized = false
+		end)
+	end
+
+	-- ────────────────────────────────────────────────────────────────
+	--   Hook minimize actions
+	-- ────────────────────────────────────────────────────────────────
+
+	local function minimizeGui()
+		mainFrameHolder.Visible = false
+		minimized = true
+		createMinimizedIcon()
+		if minimizedIcon then
+			minimizedIcon.Visible = true
+		end
+	end
+
+	local function restoreGui()
+		mainFrameHolder.Visible = true
+		minimized = false
+		if minimizedIcon then
+			minimizedIcon.Visible = false
+		end
+	end
+
+
+	local minimizeButton = Instance.new("ImageButton")
+	minimizeButton.Name = "minimizeButton"
+	minimizeButton.Parent = topBar
+	minimizeButton.BackgroundTransparency = 1
+	minimizeButton.Position = UDim2.new(0.8218,0,0.12,0)
+	minimizeButton.Size = UDim2.new(0,30,0,30)
+	minimizeButton.Image = "rbxassetid://122469386482081"
+
+	minimizeButton.MouseButton1Click:Connect(minimizeGui)
+
+	-- Keyboard minimize toggle
+	UserInputService.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.Keyboard then
+			if input.KeyCode == minimizeKey then
+				minimized = not minimized
+				if minimized then
+					minimizeGui()
+				else
+					restoreGui()
+				end
+			end
+		end
+	end)
+
+
 
 	local topBarHolder = Instance.new("Frame")
 	topBarHolder.Name = "topBarHolder"

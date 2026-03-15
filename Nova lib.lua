@@ -127,7 +127,7 @@ function NovaLib:CreateWindow(Settings)
 			end
 		end)
 
-		-- Click to restore GUI
+		
 		minimizedIcon.MouseButton1Click:Connect(function()
 			mainFrameHolder.Visible = true
 			if minimizedIcon then
@@ -137,9 +137,6 @@ function NovaLib:CreateWindow(Settings)
 		end)
 	end
 
-	-- ────────────────────────────────────────────────────────────────
-	--   Hook minimize actions
-	-- ────────────────────────────────────────────────────────────────
 
 	local function minimizeGui()
 		mainFrameHolder.Visible = false
@@ -169,7 +166,7 @@ function NovaLib:CreateWindow(Settings)
 
 	minimizeButton.MouseButton1Click:Connect(minimizeGui)
 
-	-- Keyboard minimize toggle
+
 	UserInputService.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.Keyboard then
 			if input.KeyCode == minimizeKey then

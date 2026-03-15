@@ -81,9 +81,9 @@ function NovaLib:CreateWindow(Settings)
 		minimizedIcon.BackgroundTransparency = 0.35
 		minimizedIcon.BorderSizePixel = 0
 		minimizedIcon.Size = UDim2.fromOffset(64, 64)
-		minimizedIcon.Position = UDim2.new(0.08, 0, 0.85, -80)   -- bottom-left-ish — change as you like
+		minimizedIcon.Position = UDim2.new(0.08, 0, 0.85, -80) 
 		minimizedIcon.AnchorPoint = Vector2.new(0, 1)
-		minimizedIcon.Image = "rbxassetid://135671141026630"     -- your requested icon
+		minimizedIcon.Image = "rbxassetid://135671141026630"    
 		minimizedIcon.ImageTransparency = 0.05
 		minimizedIcon.AutoButtonColor = false
 		minimizedIcon.ZIndex = 9999
@@ -99,7 +99,7 @@ function NovaLib:CreateWindow(Settings)
 		stroke.Transparency = 0.35
 		stroke.Parent = minimizedIcon
 
-		-- Optional: simple drag support for the icon
+		
 		local dragInput, dragStart, startPosIcon
 		minimizedIcon.InputBegan:Connect(function(input)
 			if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then

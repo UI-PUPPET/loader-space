@@ -1,5 +1,5 @@
 local g = {
-    [] = "", -- rivals 
+    [] = "https://raw.githubusercontent.com/UI-PUPPET/loader-space/refs/heads/main/Rivals.lua", -- rivals 
     [] = ""  -- ro chess 
 }
 

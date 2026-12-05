@@ -1,6 +1,6 @@
 local g = {
-    [] = "",
-    [] = ""
+    [] = "", -- rivals 
+    [] = "" 
 }
 
 local gi = game.PlaceId
